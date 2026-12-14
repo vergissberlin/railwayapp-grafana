@@ -20,7 +20,7 @@ Grafana is a multi-platform, feature rich metrics dashboard and graph editor for
 ```mermaid
 flowchart LR
     Client(["🌐 Client"]) -->|HTTPS| Domain["Railway Public Domain"]
-    Domain -->|"$PORT → GF_SERVER_HTTP_PORT"| App["Container\ngrafana/grafana-oss"]
+    Domain -->|"$PORT → GF_SERVER_HTTP_PORT"| App["Container\ngrafana/grafana"]
     App --> Volume[("Volume\n/var/lib/grafana")]
 ```
 
@@ -46,7 +46,7 @@ The first boot runs ~700 database migrations. The image sets `GF_LOG_FILTERS=mig
 ## 💾 Volume permissions
 
 Railway mounts volumes as `root:root`, while the upstream Grafana image runs as
-UID 472. A plain `grafana/grafana-oss` deployment therefore fails on first boot
+UID 472. A plain `grafana/grafana` deployment therefore fails on first boot
 with:
 
 ```log
@@ -72,14 +72,14 @@ default image and fails at startup with `exit status 127`:
 Error: ✗ *rendering.RenderingService run error: Unrecognized remote plugin message
 ```
 
-The plugin binary is linked against glibc, while `grafana/grafana-oss` is
+The plugin binary is linked against glibc, while `grafana/grafana` is
 Alpine-based and ships musl. Grafana closed the corresponding upstream report
 ([grafana-image-renderer#475](https://github.com/grafana/grafana-image-renderer/issues/475))
 as *not planned*, so there is no fix to wait for. Two options work:
 
 | Option | How | Trade-off |
 | --- | --- | --- |
-| Ubuntu image variant | Set `VERSION=13.0.2-ubuntu` (matching the pinned version) (build arg / Railway variable) | glibc-compatible, single service — but a noticeably larger image and rendering competes with Grafana for the same CPU/memory |
+| Ubuntu image variant | Set `VERSION=13.4.0-ubuntu` (matching the pinned version) (build arg / Railway variable) | glibc-compatible, single service — but a noticeably larger image and rendering competes with Grafana for the same CPU/memory |
 | Separate renderer service | Deploy `grafana/grafana-image-renderer` as its own Railway service, then point Grafana at it via `GF_RENDERING_SERVER_URL=http://SERVICE_NAME:8081/render` and `GF_RENDERING_CALLBACK_URL=http://GRAFANA_SERVICE_NAME:3000/` | Scales independently and keeps Chromium out of the Grafana container — but a second service to run and pay for |
 
 For anything beyond occasional PDF or panel exports, the separate service is the
