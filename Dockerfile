@@ -1,6 +1,6 @@
-ARG VERSION=13.0.2
+ARG VERSION=13.4.0
 
-FROM grafana/grafana-oss:${VERSION}
+FROM grafana/grafana:${VERSION}
 
 # grafana-piechart-panel, grafana-worldmap-panel and grafana-simple-json-datasource are Angular plugins; Grafana 11+ refuses to
 # load them ("angular plugins are not supported"), so only Angular-free plugins are preinstalled.
