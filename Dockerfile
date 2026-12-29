@@ -1,4 +1,4 @@
-ARG VERSION=13.4.0
+ARG VERSION=13.4.1
 
 FROM grafana/grafana:${VERSION}
 
