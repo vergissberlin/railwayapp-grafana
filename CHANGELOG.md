@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/vergissberlin/railwayapp-grafana/compare/v0.3.2...v0.3.3) (2026-12-29)
+
+
+### Chores
+
+* **deps:** update grafana/grafana docker tag to v13.4.1 ([#26](https://github.com/vergissberlin/railwayapp-grafana/issues/26)) ([c2f13a2](https://github.com/vergissberlin/railwayapp-grafana/commit/c2f13a2376525da5ab8f44980dce18946ace2bfb))
+
 ## [0.3.2](https://github.com/vergissberlin/railwayapp-grafana/compare/v0.3.1...v0.3.2) (2026-12-16)
 
 
